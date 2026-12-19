@@ -1,57 +1,35 @@
-# 🍝 Ricettario
+# 🍝 Ricettario di famiglia
 
-Il nostro ricettario di famiglia: un'app web semplice, senza installazioni, per salvare, cercare e consultare le ricette.
+App web per salvare, cercare e consultare le ricette di casa, dal telefono o dal computer. Le ricette sono **condivise tra i telefoni della famiglia**, come in MenuCasa.
 
 ## Cosa si può fare
 
-- **Aggiungere, modificare ed eliminare** ricette (titolo, categoria, porzioni, tempi, difficoltà, ingredienti, procedimento, tag, foto, fonte, note).
-- **Cercare** per nome, ingrediente o tag e **filtrare** per categoria o solo le preferite ❤️.
-- **Ricalcolare le porzioni**: le quantità degli ingredienti si aggiornano da sole (basta scrivere la quantità all'inizio della riga, es. `200 g farina`).
-- **Spuntare gli ingredienti** mentre si cucina e **stampare** la ricetta.
-- **Esportare / importare** tutte le ricette in un file JSON.
+- **Aggiungere, modificare ed eliminare** ricette: categoria, resa (porzioni, pezzi, pagnotte…), tempi, difficoltà, ingredienti, procedimento, tag, **foto**, fonte, note.
+- **Cercare** su tutto il testo (nome, ingredienti, procedimento, note, tag), anche con più parole, e **filtrare** per categoria o solo le preferite ★.
+- **Ricalcolare le dosi**: con − e + le quantità si aggiornano (basta scrivere la quantità all'inizio della riga, es. `200 g farina`).
+- **Sottotitoli** negli ingredienti e nel procedimento: una riga che finisce con `:` (es. `Per il sugo:`).
+- In cucina: **spuntare gli ingredienti**, toccare i passaggi fatti, tenere lo **schermo sempre acceso**, **stampare**.
+- **Installabile** sul telefono (Aggiungi a schermata Home) e utilizzabile **offline**.
 
-## Versione per telefono (claude.ai)
+## Condivisione tra telefoni (Firebase)
 
-`claude/index.html` è la versione pubblicata come pagina su claude.ai, che si apre anche dal telefono. Lì le ricette (e le foto) sono salvate in un archivio online condiviso: chi aggiunge una ricetta la fa vedere subito a tutti, su qualsiasi dispositivo.
+Usa lo **stesso progetto Firebase di MenuCasa** (piano gratuito: accesso anonimo + Firestore), già configurato in `firebase-config.js`. Le ricette stanno in `families/<codice famiglia>/ricette` e le foto in `families/<codice famiglia>/foto`: le regole di Firestore di MenuCasa coprono già questi percorsi, non serve toccare la console.
 
-## Versione GitHub Pages
+Nell'app: **Famiglia** (in alto a destra)
+- *Collega* con un codice esistente: può essere **lo stesso codice di MenuCasa**;
+- oppure *Crea il ricettario di famiglia*, che carica anche le ricette di partenza;
+- poi **Invia il link** agli altri telefoni (una volta sola).
 
-Online: abilitare GitHub Pages (Settings → Pages → Source: **GitHub Actions**). Ad ogni push su `main` il sito viene pubblicato automaticamente.
+Il codice famiglia è la chiave di accesso: tenetelo per voi. Senza codice l'app mostra in sola lettura le ricette di partenza di `ricette.json`.
 
-In locale: serve un piccolo server, perché il browser non legge `ricette.json` da `file://`:
+## Pubblicazione
 
-```bash
-python3 -m http.server 8000
-# poi aprire http://localhost:8000
-```
+GitHub Pages: *Settings → Pages → Deploy from a branch → `main` / root* (come MenuCasa).
+GitHub Pages gratuito funziona solo con repository **pubblici** (per quelli privati serve GitHub Pro).
 
-## Dove sono salvate le ricette
+## File
 
-- **`ricette.json`** (in questo repository) è la raccolta **condivisa**: chiunque apre il sito vede queste ricette.
-- Le ricette aggiunte o modificate dal browser sono salvate **nel browser** (localStorage) di chi le scrive.
-
-Per condividere le nuove ricette con tutti: menu **⋯ → Esporta ricette (JSON)**, poi sostituire `ricette.json` nel repository con il file scaricato (anche direttamente da GitHub con *Add file → Upload files*). Per unire le ricette di qualcun altro nel proprio browser: **⋯ → Importa ricette (JSON)**.
-
-## Formato di una ricetta
-
-```json
-{
-  "id": "esempio-tiramisu",
-  "title": "Tiramisù",
-  "category": "Dolci",
-  "servings": 6,
-  "prepTime": 30,
-  "cookTime": 0,
-  "difficulty": "Facile",
-  "ingredients": ["500 g mascarpone", "4 uova"],
-  "steps": ["Monta i tuorli con lo zucchero…"],
-  "tags": ["classico"],
-  "image": "",
-  "source": "",
-  "notes": "",
-  "author": "",
-  "favorite": false
-}
-```
-
-Categorie disponibili: Antipasti, Primi, Secondi, Contorni, Dolci, Pane e lievitati, Salse, Bevande, Altro.
+- `index.html`, `style.css`, `app.js`: l'app
+- `firebase-config.js`: progetto Firebase (non è un segreto: la protezione sta nelle regole e nel codice famiglia)
+- `ricette.json`: le ricette di partenza
+- `manifest.json`, `sw.js`, `icon*`: installazione sul telefono e funzionamento offline

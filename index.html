@@ -1,40 +1,37 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ricettario</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ricettario</title>
+<meta name="description" content="Il ricettario di famiglia: ricette condivise tra i telefoni di casa.">
+<meta name="theme-color" content="#c9301f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ricettario">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <h1 class="logo" data-nav="list">🍝 Ricettario</h1>
-    <div class="actions">
-      <button class="btn primary" data-nav="new">+ Nuova ricetta</button>
-      <details class="menu">
-        <summary class="btn">⋯</summary>
-        <div class="menu-items">
-          <button id="export-btn">Esporta ricette (JSON)</button>
-          <label class="as-button">Importa ricette (JSON)
-            <input type="file" id="import-input" accept="application/json,.json" hidden>
-          </label>
-        </div>
-      </details>
-    </div>
-  </header>
+<header style="padding-top:env(safe-area-inset-top)">
+  <div class="bar">
+    <h1 id="home">Ricettario</h1>
+    <button class="btn awake" data-awake aria-pressed="false" title="Impedisce al telefono di spegnere lo schermo">Schermo sempre acceso</button>
+    <a class="btn light add" href="#nuova" id="add-top" hidden>+ Nuova ricetta</a>
+    <a class="btn icon" href="#famiglia" aria-label="Famiglia e impostazioni">Famiglia</a>
+  </div>
+  <div id="listhead">
+    <div class="hero"><input type="search" id="q" placeholder="Cerca: nome, ingrediente, tag… (es. lievito madre)" aria-label="Cerca ricette" autocomplete="off"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<main id="app"><p class="status">Caricamento delle ricette…</p></main>
+<button class="fab" id="fab" aria-label="Nuova ricetta" hidden>+</button>
 
-  <main id="app"></main>
-
-  <template id="tpl-list">
-    <section class="filters">
-      <input type="search" id="search" placeholder="Cerca per nome, ingrediente o tag…" autocomplete="off">
-      <select id="category-filter"><option value="">Tutte le categorie</option></select>
-      <label class="fav-toggle"><input type="checkbox" id="fav-filter"> Solo preferite</label>
-    </section>
-    <p class="count" id="count"></p>
-    <section class="grid" id="grid"></section>
-  </template>
-
-  <script src="app.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
