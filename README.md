@@ -10,7 +10,11 @@ Il nostro ricettario di famiglia: un'app web semplice, senza installazioni, per 
 - **Spuntare gli ingredienti** mentre si cucina e **stampare** la ricetta.
 - **Esportare / importare** tutte le ricette in un file JSON.
 
-## Come usarlo
+## Versione per telefono (claude.ai)
+
+`claude/index.html` è la versione pubblicata come pagina su claude.ai, che si apre anche dal telefono. Lì le ricette (e le foto) sono salvate in un archivio online condiviso: chi aggiunge una ricetta la fa vedere subito a tutti, su qualsiasi dispositivo.
+
+## Versione GitHub Pages
 
 Online: abilitare GitHub Pages (Settings → Pages → Source: **GitHub Actions**). Ad ogni push su `main` il sito viene pubblicato automaticamente.
 
