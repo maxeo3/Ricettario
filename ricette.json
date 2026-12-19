@@ -655,5 +655,63 @@
     "favorite": false,
     "createdAt": "2026-12-19T09:30:00.000Z",
     "updatedAt": "2026-12-19T09:30:00.000Z"
+  },
+  {
+    "id": "pandoro-fulvio-marino",
+    "title": "Pandoro di Fulvio Marino",
+    "category": "Dolci",
+    "servings": 1,
+    "yieldUnit": "pandoro (stampo da 2,6 l)",
+    "prepTime": 40,
+    "cookTime": 80,
+    "difficulty": "Difficile",
+    "ingredients": [
+      "Per l'impasto:",
+      "500 g farina tipo 0 forte W 390 (16% proteine)",
+      "15 g lievito di birra fresco",
+      "100 g acqua",
+      "100 g uova intere sgusciate (circa 2)",
+      "50 g tuorli (circa 3, pesati)",
+      "100 g zucchero",
+      "9 g sale",
+      "1 cucchiaino di rum",
+      "Per il burro aromatico:",
+      "140 g burro a pomata",
+      "2 bacche di vaniglia (semi), oppure 20-25 gocce di Yummy Drops alla vaniglia Prozis",
+      "1 arancia non trattata (scorza)",
+      "Per lo stampo e per finire:",
+      "Burro per lo stampo q.b.",
+      "Zucchero a velo q.b."
+    ],
+    "steps": [
+      "Burro aromatico:",
+      "Porta il burro a pomata (morbido come una crema, non fuso: circa 30 minuti fuori frigo) e lavoralo con i semi di vaniglia oppure con 20-25 gocce Prozis, insieme alla scorza d'arancia. Con le gocce parti da 20, annusa e aggiungine 5 alla volta solo se la vaniglia si sente poco; non superare 30-35 gocce.",
+      "Impasto:",
+      "In planetaria con il gancio amalgama farina, lievito sbriciolato, uova, tuorli, metà dello zucchero, acqua e rum.",
+      "Aggiungi il resto dello zucchero, poi il sale, e lavora finché l'impasto è omogeneo e incordato.",
+      "Incorpora il burro aromatico a più riprese, aspettando che ogni aggiunta sia assorbita. Se l'impasto si scalda o si strappa, fermati 10 minuti in frigo e riprendi.",
+      "Lievitazione:",
+      "Copri e lascia lievitare 8 ore in frigorifero.",
+      "Dai qualche piega, pesa 960 g di impasto, forma una palla liscia e mettila nello stampo imburrato con la chiusura verso l'alto. Il resto (circa 55-60 g) va in un pirottino da muffin imburrato.",
+      "Lascia lievitare nello stampo circa 2 ore a temperatura ambiente, finché l'impasto arriva al bordo. Guarda l'altezza, non solo l'orologio: in una cucina fredda può volerci di più.",
+      "Cottura:",
+      "Forno già caldo a 180°, con una placca sotto lo stampo. Controlla dai 70 minuti: indicativamente 75-85 minuti. Lo stecchino al centro deve uscire asciutto. Se sopra scurisce troppo, copri con alluminio negli ultimi minuti.",
+      "La mini-briochina nel pirottino va controllata molto prima, dai 20 minuti circa.",
+      "Lascia intiepidire nello stampo circa 30 minuti, sforma su una gratella e fai raffreddare completamente.",
+      "Spolvera di zucchero a velo solo prima di servire."
+    ],
+    "tags": [
+      "natale",
+      "lievitato",
+      "planetaria",
+      "frigo",
+      "lievitazione lunga"
+    ],
+    "source": "https://www.instagram.com/reel/Dgp6FWoBvOR/",
+    "notes": "Ricetta di Fulvio Marino (@fulviomarino), adattata al nostro stampo.\n\nPEZZATURA PER IL NOSTRO STAMPO\nLo stampo contiene 2.616 g d'acqua fino all'orlo (misurato il 18 dicembre 2026). Regola: acqua ÷ 3 = 872 g di pandoro, +10% = circa 960 g di impasto. La dose intera pesa circa 1.019 g: 960 g nello stampo e i circa 60 g restanti in un pirottino. In alternativa tutta la dose nello stampo, infornando appena l'impasto tocca il bordo.\n\nPROGRAMMA A (forno libero per la cena della Vigilia)\n06:30 burro fuori dal frigo · 07:00 impasto (30-40 min) · 07:40 in frigo 8 ore · 15:40 pieghe e stampo · 15:40-17:40 lievitazione fino al bordo · 17:40 in forno · circa 19:00 fuori.\n\nPROGRAMMA B (con calma, cottura in serata)\n08:30 burro fuori dal frigo · 09:00 impasto · 09:40 in frigo 8 ore · 17:40 pieghe e stampo · 17:40-19:40 lievitazione · 19:40 in forno · circa 21:00 fuori.\nI tempi in stampo sono indicativi: inforna quando l'impasto è al bordo.\n\nSPESA\nServono 5 uova (2 intere + 3 per i tuorli; avanzano 3 albumi). Freschi da prendere il giorno prima: lievito, burro, uova, arancia.\n\nDA CONTROLLARE IN CASA\nPlanetaria con gancio, bilancia, farina forte al 16% di proteine (va bene anche una Manitoba forte), arancia non trattata, rum, vaniglia, pirottino da muffin.\n\nADATTAMENTI (non nel reel)\nLe gocce Prozis sono un aroma già dolcificato, non un estratto: non ridurre lo zucchero. Lievito secco: 15 g di fresco = circa 5 g di secco istantaneo. Fermarsi 10 minuti in frigo se l'impasto si scalda.\n\nCONSERVAZIONE\n2-3 giorni in un sacchetto chiuso o sotto campana; zucchero a velo al momento.",
+    "author": "",
+    "favorite": false,
+    "createdAt": "2026-12-19T10:00:00.000Z",
+    "updatedAt": "2026-12-19T10:00:00.000Z"
   }
 ]
