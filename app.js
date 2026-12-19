@@ -5,8 +5,8 @@
  */
 (() => {
   const STORAGE_KEY = 'ricettario.v1';
-  const CATEGORIES = ['Antipasti', 'Primi', 'Secondi', 'Contorni', 'Dolci', 'Pane e lievitati', 'Salse', 'Bevande', 'Altro'];
-  const EMOJI = { Antipasti: '🥗', Primi: '🍝', Secondi: '🍖', Contorni: '🥦', Dolci: '🍰', 'Pane e lievitati': '🍞', Salse: '🥫', Bevande: '🍹', Altro: '🍽️' };
+  const CATEGORIES = ['Antipasti', 'Primi', 'Secondi', 'Contorni', 'Pizza e focacce', 'Pane', 'Dolci', 'Salse', 'Bevande', 'Altro'];
+  const EMOJI = { Antipasti: '🥗', Primi: '🍝', Secondi: '🍖', Contorni: '🥦', Dolci: '🍰', 'Pizza e focacce': '🍕', Pane: '🍞', Salse: '🥫', Bevande: '🍹', Altro: '🍽️' };
 
   const app = document.getElementById('app');
   let state = { recipes: [], deleted: [] };

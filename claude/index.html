@@ -76,6 +76,8 @@ main{max-width:1240px;margin:0 auto;padding:16px}
 .steps li{counter-increment:s;display:flex;gap:14px;padding:12px;border-radius:12px;cursor:pointer;line-height:1.6}
 .steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 16px Outfit,sans-serif}
 .steps li.done{opacity:.45}
+.steps li.sec,.ing li.sec{counter-increment:none;font:700 17px Outfit,sans-serif;color:var(--red);padding:16px 0 4px;cursor:default;border:0}
+.steps li.sec::before{display:none}
 .steps li.done::before{content:"✓"}
 .hint{font-size:13px;color:var(--muted)}
 .notes{background:var(--panel);border-radius:12px;padding:14px 16px;white-space:pre-wrap;margin-top:10px}
@@ -109,7 +111,7 @@ form textarea{min-height:150px;resize:vertical;line-height:1.5}
     <a class="btn light add" href="#nuova" id="add-top" hidden>+ Nuova ricetta</a>
   </div>
   <div id="listhead">
-    <div class="hero"><input type="search" id="q" placeholder="Cerca per nome, ingrediente o tag" aria-label="Cerca ricette" autocomplete="off"></div>
+    <div class="hero"><input type="search" id="q" placeholder="Cerca: nome, ingrediente, tag… (es. lievito madre)" aria-label="Cerca ricette" autocomplete="off"></div>
     <div class="chips" id="chips"></div>
   </div>
 </header>
@@ -118,20 +120,23 @@ form textarea{min-height:150px;resize:vertical;line-height:1.5}
 
 <script>
 {
-const CATS=['Antipasti','Primi','Secondi','Contorni','Dolci','Pane e lievitati','Salse','Bevande','Altro'];
-const COL={Antipasti:'#3f8f5a',Primi:'#e08a1e',Secondi:'#a5372a',Contorni:'#5e9a2e',Dolci:'#c9527a','Pane e lievitati':'#b07a3a',Salse:'#c9301f',Bevande:'#2f7fae',Altro:'#7a6a60'};
+const CATS=['Antipasti','Primi','Secondi','Contorni','Pizza e focacce','Pane','Dolci','Salse','Bevande','Altro'];
+const OLD={'Pane e lievitati':'Pane'};
+const COL={Antipasti:'#3f8f5a',Primi:'#e08a1e',Secondi:'#a5372a',Contorni:'#5e9a2e',Dolci:'#c9527a','Pizza e focacce':'#d9541e',Pane:'#a8742f',Salse:'#c9301f',Bevande:'#2f7fae',Altro:'#7a6a60'};
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fmt=m=>{m=+m||0;if(!m)return'';const h=Math.floor(m/60),r=m%60;return h?`${h} h${r?' '+r+' min':''}`:`${r} min`};
+const isSec=t=>/:\s*$/.test(t);
+const yieldTxt=(n,r)=>`${n} ${r.yieldUnit}`;
 const img=r=>r.photoId?'/_blob/'+encodeURIComponent(r.photoId):'';
 
 let db=null,assets=null,canWrite=true,recipes=[],loaded=false,loadErr='',filt={q:'',cat:''},draft=null;
 
-function norm(id,d){return{id,title:String(d.title||'Senza titolo'),category:CATS.includes(d.category)?d.category:'Altro',
-  servings:+d.servings||4,prepTime:+d.prepTime||0,cookTime:+d.cookTime||0,difficulty:String(d.difficulty||'Facile'),
+function norm(id,d){return{id,title:String(d.title||'Senza titolo'),category:CATS.includes(d.category)?d.category:OLD[d.category]||'Altro',
+  servings:+d.servings||4,yieldUnit:String(d.yieldUnit||'porzioni'),prepTime:+d.prepTime||0,cookTime:+d.cookTime||0,difficulty:String(d.difficulty||'Facile'),
   ingredients:Array.isArray(d.ingredients)?d.ingredients.map(String):[],steps:Array.isArray(d.steps)?d.steps.map(String):[],
   tags:Array.isArray(d.tags)?d.tags.map(String):[],photoId:typeof d.photoId==='string'?d.photoId:'',
   source:String(d.source||''),notes:String(d.notes||''),author:String(d.author||''),favorite:!!d.favorite,
@@ -172,9 +177,11 @@ function chips(){
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt.cat=b.dataset.c;chips();grid()};
 $('#q').oninput=e=>{filt.q=e.target.value;grid()};
 
-function shown(){const q=filt.q.trim().toLowerCase();
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const hay=r=>fold([r.title,r.category,r.author,r.source,r.notes,...r.tags,...r.ingredients,...r.steps].join(' '));
+function shown(){const q=fold(filt.q.trim());
   return recipes.filter(r=>!filt.cat||(filt.cat==='*'?r.favorite:r.category===filt.cat))
-    .filter(r=>!q||[r.title,r.category,r.author,...r.tags,...r.ingredients].join(' ').toLowerCase().includes(q))
+    .filter(r=>!q||q.split(/\s+/).every(w=>hay(r).includes(w)))
     .sort((a,b)=>a.title.localeCompare(b.title,'it'))}
 
 function list(){chips();app.innerHTML='<p class="status" id="st"></p><section class="grid" id="grid"></section>';grid()}
@@ -188,7 +195,7 @@ function grid(){
   g.innerHTML=L.map(r=>{const t=r.prepTime+r.cookTime,u=img(r);return`<button class="card" data-id="${esc(r.id)}">
     <div class="ph" style="--c:${COL[r.category]};${u?`background-image:url('${esc(u)}')`:''}">${u?'':esc(r.title[0]||'')}</div>
     <div class="tx"><h3>${r.favorite?'<span style="color:var(--yellow)">★</span> ':''}${esc(r.title)}</h3>
-    <div class="meta"><span>${esc(r.category)}</span>${t?`<span>${fmt(t)}</span>`:''}<span>${r.servings} porzioni</span></div>
+    <div class="meta"><span>${esc(r.category)}</span>${t?`<span>${fmt(t)}</span>`:''}<span>${esc(yieldTxt(r.servings,r))}</span></div>
     ${r.tags.length?`<div class="tags">${r.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}</div></button>`}).join('');
 }
 $('#app').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash='r-'+c.dataset.id});
@@ -210,20 +217,20 @@ function detail(id){
     <div class="tools"><a class="btn" href="#">← Elenco</a>${canWrite?`<a class="btn" href="#modifica-${esc(r.id)}">Modifica</a><button class="btn warn" id="del">Elimina</button>`:''}</div>
     <div class="cols">
       <section><h3>Ingredienti</h3>
-        <div class="serv">Porzioni <button class="btn sm" id="less" aria-label="Meno porzioni">−</button><b id="sv"></b><button class="btn sm" id="more" aria-label="Più porzioni">+</button></div>
+        <div class="serv"><span id="su"></span> <button class="btn sm" id="less" aria-label="Meno porzioni">−</button><b id="sv"></b><button class="btn sm" id="more" aria-label="Più porzioni">+</button></div>
         <ul class="ing" id="ing"></ul></section>
       <section><h3>Procedimento</h3><p class="hint">Tocca un passaggio per segnarlo come fatto.</p>
-        <ol class="steps" id="steps">${r.steps.map((s,i)=>`<li data-i="${i}" class="${keep.st.has(i)?'done':''}">${esc(s)}</li>`).join('')}</ol>
+        ${r.steps.length?'':'<p class="hint">Procedimento non ancora scritto.</p>'}<ol class="steps" id="steps">${r.steps.map((s,i)=>isSec(s)?`<li class="sec">${esc(s.replace(/:\s*$/,''))}</li>`:`<li data-i="${i}" class="${keep.st.has(i)?'done':''}">${esc(s)}</li>`).join('')}</ol>
         ${r.notes?`<h3 style="margin-top:22px">Note</h3><div class="notes">${esc(r.notes)}</div>`:''}
         ${r.source?`<p class="hint" style="margin-top:14px">Fonte: ${/^https:\/\//.test(r.source)?`<a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(r.source)}</a>`:esc(r.source)}</p>`:''}
       </section></div></article>`;
-  const drawIng=()=>{const f=keep.serv/r.servings;$('#sv').textContent=keep.serv;
-    $('#ing').innerHTML=r.ingredients.map((t,i)=>{const s=scale(t,f);return`<li><label><input type="checkbox" data-i="${i}" ${keep.ing.has(i)?'checked':''}><span>${s?`<span class="q">${esc(s[0])}</span>${esc(s[1])}`:esc(t)}</span></label></li>`}).join('')};
+  const drawIng=()=>{const f=keep.serv/r.servings;$('#sv').textContent=keep.serv;$('#su').textContent=r.yieldUnit.charAt(0).toUpperCase()+r.yieldUnit.slice(1);
+    $('#ing').innerHTML=r.ingredients.map((t,i)=>{if(isSec(t))return`<li class="sec">${esc(t.replace(/:\s*$/,''))}</li>`;const s=scale(t,f);return`<li><label><input type="checkbox" data-i="${i}" ${keep.ing.has(i)?'checked':''}><span>${s?`<span class="q">${esc(s[0])}</span>${esc(s[1])}`:esc(t)}</span></label></li>`}).join('')};
   drawIng();
   $('#less').onclick=()=>{if(keep.serv>1){keep.serv--;drawIng()}};
   $('#more').onclick=()=>{keep.serv++;drawIng()};
   $('#ing').onchange=e=>{const i=+e.target.dataset.i;e.target.checked?keep.ing.add(i):keep.ing.delete(i)};
-  $('#steps').onclick=e=>{const li=e.target.closest('li');if(!li)return;const i=+li.dataset.i;keep.st.has(i)?keep.st.delete(i):keep.st.add(i);li.classList.toggle('done')};
+  $('#steps').onclick=e=>{const li=e.target.closest('li');if(!li||li.classList.contains('sec'))return;const i=+li.dataset.i;keep.st.has(i)?keep.st.delete(i):keep.st.add(i);li.classList.toggle('done')};
   if(canWrite){
     $('#fav').onclick=()=>save({...r,favorite:!r.favorite},false);
     $('#del').onclick=()=>ask(`Eliminare "${r.title}" dal ricettario?`,async()=>{
@@ -232,7 +239,7 @@ function detail(id){
 }
 
 // ---------- form ----------
-const F=['title','category','difficulty','servings','prepTime','cookTime','ingredients','steps','tags','author','source','notes'];
+const F=['title','category','difficulty','servings','yieldUnit','prepTime','cookTime','ingredients','steps','tags','author','source','notes'];
 let photo={id:'',url:''};
 function form(id){
   const ex=id?recipes.find(x=>x.id===id):null;
@@ -245,7 +252,8 @@ function form(id){
     <div class="row">
       <label>Categoria<select id="category">${CATS.map(c=>`<option ${c===r.category?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
       <label>Difficoltà<select id="difficulty">${['Facile','Media','Difficile'].map(d=>`<option ${d===r.difficulty?'selected':''}>${d}</option>`).join('')}</select></label>
-      <label>Porzioni<input id="servings" type="number" inputmode="numeric" min="1" value="${r.servings}"></label>
+      <label>Quantità <small>resa</small><input id="servings" type="number" inputmode="numeric" min="1" value="${r.servings}"></label>
+      <label>Unità <small>porzioni, pezzi, pagnotte…</small><input id="yieldUnit" value="${esc(r.yieldUnit)}"></label>
       <label>Preparazione <small>minuti</small><input id="prepTime" type="number" inputmode="numeric" min="0" value="${r.prepTime||''}"></label>
       <label>Cottura <small>minuti</small><input id="cookTime" type="number" inputmode="numeric" min="0" value="${r.cookTime||''}"></label>
     </div>
@@ -255,9 +263,9 @@ function form(id){
       <button type="button" class="btn warn" id="prm" ${photo.url?'':'hidden'}>Togli foto</button>
       <small id="pno" ${assets?'hidden':''}>Solo chi può modificare la pagina può caricare foto.</small>
     </div></div>
-    <label>Ingredienti <small>Uno per riga, con la quantità all'inizio (es. "200 g farina"): così si ricalcolano le porzioni</small>
+    <label>Ingredienti <small>Uno per riga, con la quantità all'inizio (es. "200 g farina"): così si ricalcolano le porzioni. Una riga che finisce con ":" diventa un sottotitolo (es. "Per il sugo:")</small>
       <textarea id="ingredients">${esc(r.ingredients.join('\n'))}</textarea></label>
-    <label>Procedimento <small>Un passaggio per riga</small><textarea id="steps">${esc(r.steps.join('\n'))}</textarea></label>
+    <label>Procedimento <small>Un passaggio per riga; "Cottura:" diventa un sottotitolo</small><textarea id="steps">${esc(r.steps.join('\n'))}</textarea></label>
     <div class="row">
       <label>Tag <small>separati da virgola</small><input id="tags" value="${esc(r.tags.join(', '))}" placeholder="vegetariano, veloce, natale"></label>
       <label>Aggiunta da<input id="author" value="${esc(r.author)}"></label>
@@ -274,7 +282,7 @@ function form(id){
     const v=Object.fromEntries(F.map(k=>[k,$('#'+k).value]));
     if(!v.title.trim()){toast('Scrivi il titolo della ricetta');$('#title').focus();return}
     const now=new Date().toISOString();
-    save(norm(ex?r.id:uid(),{...r,...v,title:v.title.trim(),ingredients:lines(v.ingredients),steps:lines(v.steps),
+    save(norm(ex?r.id:uid(),{...r,...v,title:v.title.trim(),yieldUnit:v.yieldUnit.trim()||'porzioni',ingredients:lines(v.ingredients),steps:lines(v.steps),
       tags:v.tags.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean),author:v.author.trim(),source:v.source.trim(),notes:v.notes.trim(),
       photoId:photo.id,createdAt:r.createdAt||now,updatedAt:now}),true)};
 }
@@ -309,7 +317,7 @@ const start=d=>{draft=d?.draft||null;route()};
 hot?.ready?hot.ready(start):start(hot?.data??{});
 
 // esportazione dell'elenco
-addEventListener('claude:export',e=>e.detail.setRows('#grid',shown().map(r=>({Titolo:r.title,Categoria:r.category,Porzioni:r.servings,
+addEventListener('claude:export',e=>e.detail.setRows('#grid',shown().map(r=>({Titolo:r.title,Categoria:r.category,Resa:yieldTxt(r.servings,r),
   Tempo:fmt(r.prepTime+r.cookTime),Ingredienti:r.ingredients.join('; '),Procedimento:r.steps.join(' / '),Tag:r.tags.join(', '),Note:r.notes}))));
 
 // ---------- dati condivisi ----------
