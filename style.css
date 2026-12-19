@@ -24,11 +24,6 @@ header{background:var(--red);color:var(--red-ink)}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff}
 .btn.light{background:#fff;border-color:#fff;color:var(--red)}
 .btn.warn{color:var(--red)}
-.awake{background:transparent;border-color:rgba(255,255,255,.6);color:#fff;font-size:14px;padding:0 12px}
-.awake::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
-.awake[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#2a1a00}
-.awake[aria-pressed=true]::before{background:currentColor}
-.tools .awake{color:var(--ink);border-color:var(--line)}
 .btn.sm{min-height:40px;min-width:40px;padding:0 10px}
 .btn[disabled]{opacity:.5;cursor:default}
 
@@ -114,4 +109,11 @@ form textarea{min-height:150px;resize:vertical;line-height:1.5}
 @media print{header,.tools,.fab,.serv button,.hint,.ing input,.toast{display:none!important}.cols{grid-template-columns:1fr 1.8fr!important}body{background:#fff;color:#000}}
 .bar h1{white-space:nowrap}
 .bar .btn{flex:none}
-@media(max-width:560px){.bar .awake{display:none}}
+.awake{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.awake svg{width:22px;height:22px;grid-area:1/1}
+.awake .moon{fill:currentColor}
+.awake .sun{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:none}
+.awake .sun circle{fill:currentColor}
+.awake[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#2a1a00}
+.awake[aria-pressed=true] .sun{display:block}
+.awake[aria-pressed=true] .moon{display:none}

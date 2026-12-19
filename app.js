@@ -103,7 +103,7 @@ async function lockScreen(){
       v.style.cssText='position:fixed;bottom:0;left:0;width:1px;height:1px;opacity:.01;pointer-events:none';v.src=NOSLEEP_MP4;document.body.append(v);awake.video=v}
     await awake.video.play();return true}catch{return false}
 }
-const paintAwake=()=>document.querySelectorAll('[data-awake]').forEach(b=>b.setAttribute('aria-pressed',awake.on));
+const paintAwake=()=>document.querySelectorAll('[data-awake]').forEach(b=>{b.setAttribute('aria-pressed',awake.on);b.title='Schermo sempre acceso: '+(awake.on?'attivo':'spento')});
 document.addEventListener('click',async e=>{
   if(!e.target.closest('[data-awake]'))return;
   if(awake.on){awake.on=false;try{await awake.lock?.release()}catch{}awake.lock=null;awake.video?.pause();paintAwake();toast('Lo schermo può spegnersi di nuovo');return}
@@ -196,8 +196,7 @@ function detail(id){
       ${r.prepTime?`<span>Preparazione ${fmt(r.prepTime)}</span>`:''}${r.cookTime?`<span>Cottura ${fmt(r.cookTime)}</span>`:''}
       ${r.author?`<span>Aggiunta da ${esc(r.author)}</span>`:''}</div>
     ${r.tags.length?`<div class="tags">${r.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}
-    <div class="tools"><a class="btn" href="#">← Elenco</a><button class="btn awake" data-awake aria-pressed="${awake.on}">Schermo sempre acceso</button>
-      <button class="btn" id="print">Stampa</button>${w?`<a class="btn" href="#modifica-${esc(r.id)}">Modifica</a><button class="btn warn" id="del">Elimina</button>`:''}</div>
+    <div class="tools"><a class="btn" href="#">← Elenco</a><button class="btn" id="print">Stampa</button>${w?`<a class="btn" href="#modifica-${esc(r.id)}">Modifica</a><button class="btn warn" id="del">Elimina</button>`:''}</div>
     <div class="cols">
       <section><h3>Ingredienti</h3>
         <div class="serv"><span id="su"></span> <button class="btn sm" id="less" aria-label="Diminuisci">−</button><b id="sv"></b><button class="btn sm" id="more" aria-label="Aumenta">+</button></div>

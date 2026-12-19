@@ -19,9 +19,12 @@
 <header style="padding-top:env(safe-area-inset-top)">
   <div class="bar">
     <h1 id="home">Ricettario</h1>
-    <button class="btn awake" data-awake aria-pressed="false" title="Impedisce al telefono di spegnere lo schermo">Schermo sempre acceso</button>
     <a class="btn light add" href="#nuova" id="add-top" hidden>+ Nuova ricetta</a>
     <a class="btn icon" href="#famiglia" aria-label="Famiglia e impostazioni">Famiglia</a>
+    <button class="awake" data-awake aria-pressed="false" aria-label="Schermo sempre acceso" title="Schermo sempre acceso: spento">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    </button>
   </div>
   <div id="listhead">
     <div class="hero"><input type="search" id="q" placeholder="Cerca: nome, ingrediente, tag… (es. lievito madre)" aria-label="Cerca ricette" autocomplete="off"></div>

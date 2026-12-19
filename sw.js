@@ -1,5 +1,5 @@
 // Cambia la versione ogni volta che vuoi forzare la pulizia della cache.
-const CACHE = 'ricettario-v1';
+const CACHE = 'ricettario-v2';
 
 const APP_FILES = [
   './', './index.html', './app.js', './style.css', './firebase-config.js',
