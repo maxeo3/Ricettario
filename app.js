@@ -166,11 +166,14 @@ function grid(){
   st.textContent=loadErr||`${L.length} ${L.length===1?'ricetta':'ricette'}${L.length!==N?' su '+N:''}`;
   if(!N){g.innerHTML=`<div class="empty"><h2>Nessuna ricetta</h2>${canWrite()?'<a class="btn main" href="#nuova">+ Nuova ricetta</a>':''}</div>`;return}
   if(!L.length){g.innerHTML='<p class="empty">Nessuna ricetta corrisponde alla ricerca.</p>';return}
-  g.innerHTML=L.map(r=>{const t=r.prepTime+r.cookTime;return`<button class="card" data-id="${esc(r.id)}">
-    <div class="ph" style="--c:${COL[r.category]};${r.thumb?`background-image:url('${esc(r.thumb)}')`:''}">${r.thumb?'':esc(r.title[0]||'')}</div>
-    <div class="tx"><h3>${r.favorite?'<span style="color:var(--yellow)">★</span> ':''}${esc(r.title)}</h3>
-    <div class="meta"><span>${esc(r.category)}</span>${t?`<span>${fmt(t)}</span>`:''}<span>${esc(yieldTxt(r.servings,r))}</span></div>
-    ${r.tags.length?`<div class="tags">${r.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}</div></button>`}).join('');
+  const row=r=>{const t=r.prepTime+r.cookTime;return`<button class="card" data-id="${esc(r.id)}">
+    <span class="thumb" style="--c:${COL[r.category]};${r.thumb?`background-image:url('${esc(r.thumb)}')`:''}">${r.thumb?'':esc(r.title[0]||'')}</span>
+    <span class="tx"><b>${esc(r.title)}</b><span class="meta">${filt.q.trim()||filt.cat==='*'?`<span>${esc(r.category)}</span>`:''}${t?`<span>${fmt(t)}</span>`:''}<span>${esc(yieldTxt(r.servings,r))}</span></span></span>
+    ${r.favorite?'<span class="fav" aria-label="Preferita">★</span>':''}</button>`};
+  // senza ricerca né filtro: raggruppate per categoria
+  if(!filt.q.trim()&&!filt.cat){
+    g.innerHTML=CATS.map(c=>{const rs=L.filter(r=>r.category===c);return rs.length?`<h3 class="group">${esc(c)} <small>${rs.length}</small></h3>${rs.map(row).join('')}`:''}).join('');
+  }else g.innerHTML=L.map(row).join('');
 }
 app.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash='r-'+c.dataset.id});
 
