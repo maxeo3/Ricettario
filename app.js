@@ -237,6 +237,11 @@ function form(id){
   photo=null;
   app.innerHTML=`<form id="f" autocomplete="off" novalidate>
     <h2>${ex?'Modifica ricetta':'Nuova ricetta'}</h2>
+    ${ex?'':`<details class="paste" id="paste" ${shared?'open':''}><summary>Incolla una ricetta da Instagram o da un sito</summary>
+      <p class="hint" id="pastemsg">Copia il testo della ricetta (su Instagram la descrizione del post), incollalo qui e tocca <b>Compila i campi</b>. Poi controlla prima di salvare.</p>
+      <textarea id="pastetext" aria-label="Testo della ricetta" placeholder="Incolla qui il testo della ricetta…"></textarea>
+      <div class="inline"><button type="button" class="btn" id="clip">Incolla dagli appunti</button><button type="button" class="btn main" id="fill">Compila i campi</button>
+      <a class="btn" id="openpost" target="_blank" rel="noopener" hidden>Apri il post</a></div></details>`}
     <label>Titolo<input id="title" required value="${esc(ex?r.title:'')}" placeholder="Es. Lasagne della nonna"></label>
     <div class="row">
       <label>Categoria<select id="category">${CATS.map(c=>`<option ${c===r.category?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
@@ -266,6 +271,7 @@ function form(id){
   try{const d=JSON.parse(sessionStorage.getItem(draftKey)||'null');if(d)F.forEach(k=>{if(k in d)$('#'+k).value=d[k]})}catch{}
   $('#f').oninput=()=>{try{sessionStorage.setItem(draftKey,JSON.stringify(Object.fromEntries(F.map(k=>[k,$('#'+k).value]))))}catch{}};
   $('#pfile').onchange=upload;
+  if(!ex)setupPaste();
   $('#prm').onclick=()=>{photo={thumb:'',full:''};showPhoto('')};
   $('#f').onsubmit=e=>{e.preventDefault();
     const v=Object.fromEntries(F.map(k=>[k,$('#'+k).value]));
@@ -281,6 +287,45 @@ function form(id){
     if(cur&&cur.id===id)cur.photo=photo?photo.full||null:cur.photo;
     toast('Ricetta salvata');location.hash='r-'+id};
 }
+// ---------- incolla / condividi una ricetta ----------
+let shared=null; // {text,url} arrivati da Condividi
+function setupPaste(){
+  const ta=$('#pastetext'),msg=$('#pastemsg'),op=$('#openpost');
+  const fill=()=>{
+    const p=parseRecipe(ta.value,shared?.url||'');
+    if(!p.title&&!p.ingredients.length&&!p.steps.length){toast('Non trovo una ricetta in questo testo');return}
+    const set=(k,v)=>{if(v!==''&&v!=null&&v!==0)$('#'+k).value=v};
+    set('title',p.title);set('ingredients',p.ingredients.join('\n'));set('steps',p.steps.join('\n'));
+    set('notes',p.notes.join('\n'));set('tags',p.tags.join(', '));set('source',p.source);
+    set('servings',p.servings);set('yieldUnit',p.yieldUnit);set('prepTime',p.prepTime);set('cookTime',p.cookTime);
+    if(p.category)$('#category').value=p.category;
+    $('#f').dispatchEvent(new Event('input'));
+    $('#paste').open=false;toast('Campi compilati: controlla e salva');$('#title').focus();
+  };
+  $('#fill').onclick=fill;
+  $('#clip').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(!t){toast('Gli appunti sono vuoti');return}ta.value=t;fill()}catch{toast('Incolla a mano nel riquadro (tieni premuto → Incolla)');ta.focus()}};
+  if(!shared)return;
+  const{text,url}=shared;shared=null;
+  const body=text.replace(url,'').replace(/https?:\/\/\S+/g,'').trim();
+  if(url){$('#source').value=url;op.href=url;op.hidden=false}
+  if(body.length>40){ta.value=text;fill();return}
+  // da Instagram arriva solo il link: il testo va copiato dal post
+  $('#paste').open=true;
+  msg.innerHTML=/instagram\.com/i.test(url)?'Da Instagram arriva solo il link, che ho messo nella Fonte. Apri il post, copia la descrizione (tieni premuto sul testo → Copia) e torna qui: tocca <b>Incolla dagli appunti</b>.'
+    :'È arrivato solo il link, che ho messo nella Fonte. Copia il testo della ricetta dalla pagina e tocca <b>Incolla dagli appunti</b>. Suggerimento: nel browser seleziona il testo e usa Condividi → Ricettario.';
+  if(body)$('#title').value=body.split('\n')[0].slice(0,80);
+}
+function readShare(){
+  const q=new URLSearchParams(location.search);
+  const text=[q.get('title'),q.get('text')].filter(Boolean).join('\n').trim(),url0=q.get('url')||'';
+  if(!text&&!url0)return false;
+  const url=url0||(text.match(/https?:\/\/\S+/)||[''])[0];
+  history.replaceState(null,'',location.pathname+'#nuova');
+  shared={text,url};
+  try{sessionStorage.removeItem('ricettario.draft.nuova')}catch{}
+  return true;
+}
+
 function showPhoto(u){const i=$('#pimg');i.hidden=!u;if(u)i.src=u;$('#prm').hidden=!u;$('#plbl').textContent=u?'Cambia foto':'Aggiungi foto'}
 // le foto vanno nel database come JPEG compressi: una miniatura nella ricetta, la foto grande a parte
 async function jpeg(bmp,max,q){const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
@@ -354,7 +399,9 @@ function joinFromLink(){
 (async()=>{
   if(S.family&&Array.isArray(S.cache)&&S.cache.length){recipes=S.cache.map(r=>norm(r.id,r));loaded=true}
   try{const res=await fetch('ricette.json',{cache:'no-cache'});starter=(await res.json()).map(r=>norm(r.id,r))}catch{starter=[]}
+  const fromShare=readShare();
   if(location.hash.startsWith('#famiglia='))joinFromLink();else route();
+  if(fromShare&&!S.family)toast('Collega prima la famiglia per salvare le ricette');
   Sync.start();
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();

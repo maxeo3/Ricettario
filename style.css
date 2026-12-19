@@ -123,3 +123,8 @@ form textarea{min-height:150px;resize:vertical;line-height:1.5}
 .awake[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#2a1a00}
 .awake[aria-pressed=true] .sun{display:block}
 .awake[aria-pressed=true] .moon{display:none}
+.paste{background:var(--chip);color:var(--chip-ink);border-radius:14px;padding:4px 16px}
+.paste[open]{padding-bottom:16px}
+.paste summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.paste .hint{color:inherit;margin:4px 0 10px;font-size:14px}
+.paste textarea{width:100%;min-height:160px;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:10px}
