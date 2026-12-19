@@ -609,5 +609,51 @@
     "favorite": false,
     "createdAt": "2026-12-19T09:00:00.000Z",
     "updatedAt": "2026-12-19T09:00:00.000Z"
+  },
+  {
+    "id": "torta-acqua-cacao",
+    "title": "Torta all'acqua al cacao",
+    "category": "Dolci",
+    "servings": 6,
+    "yieldUnit": "porzioni",
+    "prepTime": 15,
+    "cookTime": 40,
+    "difficulty": "Facile",
+    "ingredients": [
+      "250 g acqua tiepida",
+      "150 g zucchero semolato",
+      "180 g farina 00",
+      "25 g cacao amaro in polvere",
+      "20 g fecola di patate",
+      "50 ml olio di semi",
+      "1 bustina di lievito per dolci",
+      "1/2 bacca di vaniglia",
+      "1 pizzico di sale",
+      "Zucchero a velo q.b."
+    ],
+    "steps": [
+      "Versate l'acqua in una ciotola e scioglietevi lo zucchero e il sale mescolando con una frusta a mano.",
+      "Unite l'olio versato a filo e mescolate.",
+      "Aggiungete i semi estratti dalla bacca di vaniglia, la farina setacciata insieme a fecola e lievito, e infine il cacao.",
+      "Mescolate con uno sbattitore elettrico fino ad amalgamare e montare bene gli ingredienti.",
+      "Trasferite il composto in uno stampo a cerniera da 20 cm di diametro, unto d'olio e infarinato.",
+      "Cuocete in forno statico già caldo a 180° per 35-40 minuti, verificando la cottura con uno stecchino.",
+      "Sfornate e lasciate raffreddare completamente prima di togliere lo stampo.",
+      "Servite cosparsa di zucchero a velo a piacere."
+    ],
+    "tags": [
+      "vegana",
+      "senza uova",
+      "senza latte",
+      "colazione",
+      "merenda"
+    ],
+    "photoId": "",
+    "source": "https://www.cucchiaio.it/ricetta/torta-acqua-cacao/",
+    "notes": "Dolce soffice e vegano. Ancora più goloso farcito con marmellata di albicocche.",
+    "author": "",
+    "favorite": false,
+    "createdAt": "2026-12-19T09:30:00.000Z",
+    "updatedAt": "2026-12-19T09:30:00.000Z"
   }
 ]
