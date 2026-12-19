@@ -1,0 +1,66 @@
+[
+  {
+    "id": "esempio-carbonara",
+    "title": "Spaghetti alla carbonara",
+    "category": "Primi",
+    "servings": 4,
+    "prepTime": 10,
+    "cookTime": 15,
+    "difficulty": "Facile",
+    "ingredients": [
+      "320 g spaghetti",
+      "150 g guanciale",
+      "4 tuorli",
+      "50 g pecorino romano grattugiato",
+      "Pepe nero q.b."
+    ],
+    "steps": [
+      "Taglia il guanciale a listarelle e rosolalo in padella senza olio finché diventa croccante.",
+      "In una ciotola sbatti i tuorli con il pecorino e abbondante pepe nero.",
+      "Cuoci gli spaghetti in acqua salata e scolali al dente, tenendo da parte un po' di acqua di cottura.",
+      "Fuori dal fuoco unisci la pasta al guanciale, poi la crema di uova, mescolando velocemente e aggiungendo acqua di cottura fino a renderla cremosa.",
+      "Servi subito con altro pecorino e pepe."
+    ],
+    "tags": ["classico", "veloce"],
+    "image": "",
+    "source": "",
+    "notes": "Ricetta di esempio: puoi modificarla o eliminarla.",
+    "author": "",
+    "favorite": false,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "esempio-tiramisu",
+    "title": "Tiramisù",
+    "category": "Dolci",
+    "servings": 6,
+    "prepTime": 30,
+    "cookTime": 0,
+    "difficulty": "Facile",
+    "ingredients": [
+      "500 g mascarpone",
+      "4 uova",
+      "100 g zucchero",
+      "300 g savoiardi",
+      "300 ml caffè freddo",
+      "Cacao amaro q.b."
+    ],
+    "steps": [
+      "Separa tuorli e albumi. Monta i tuorli con lo zucchero fino a ottenere una crema chiara.",
+      "Aggiungi il mascarpone ai tuorli e mescola fino a renderlo liscio.",
+      "Monta gli albumi a neve e incorporali delicatamente alla crema.",
+      "Bagna velocemente i savoiardi nel caffè e disponili in uno strato sul fondo della pirofila.",
+      "Alterna strati di crema e savoiardi, finendo con la crema.",
+      "Lascia in frigorifero almeno 4 ore e spolvera con cacao prima di servire."
+    ],
+    "tags": ["senza cottura", "classico"],
+    "image": "",
+    "source": "",
+    "notes": "Ricetta di esempio: puoi modificarla o eliminarla.",
+    "author": "",
+    "favorite": false,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  }
+]

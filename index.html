@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ricettario</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo" data-nav="list">🍝 Ricettario</h1>
+    <div class="actions">
+      <button class="btn primary" data-nav="new">+ Nuova ricetta</button>
+      <details class="menu">
+        <summary class="btn">⋯</summary>
+        <div class="menu-items">
+          <button id="export-btn">Esporta ricette (JSON)</button>
+          <label class="as-button">Importa ricette (JSON)
+            <input type="file" id="import-input" accept="application/json,.json" hidden>
+          </label>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <template id="tpl-list">
+    <section class="filters">
+      <input type="search" id="search" placeholder="Cerca per nome, ingrediente o tag…" autocomplete="off">
+      <select id="category-filter"><option value="">Tutte le categorie</option></select>
+      <label class="fav-toggle"><input type="checkbox" id="fav-filter"> Solo preferite</label>
+    </section>
+    <p class="count" id="count"></p>
+    <section class="grid" id="grid"></section>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
