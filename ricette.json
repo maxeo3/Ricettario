@@ -764,5 +764,60 @@
     "favorite": false,
     "createdAt": "2026-12-03T12:00:00.000Z",
     "updatedAt": "2026-12-24T11:00:00.000Z"
+  },
+  {
+    "id": "scrigno-pesce-al-sale-farru",
+    "title": "Scrigno di pesce al sale",
+    "category": "Secondi",
+    "servings": 4,
+    "yieldUnit": "persone",
+    "prepTime": 30,
+    "cookTime": 60,
+    "difficulty": "Media",
+    "ingredients": [
+      "Per il pesce:",
+      "1 branzino intero da circa 1,5 kg",
+      "1 scalogno",
+      "1/2 limone",
+      "Timo q.b.",
+      "Maggiorana q.b.",
+      "Olio extravergine d'oliva q.b.",
+      "Per la crosta di sale:",
+      "1,5 kg sale fino",
+      "1,5 kg sale grosso",
+      "3 albumi",
+      "125 ml acqua",
+      "Per il contorno:",
+      "2 indivie belga",
+      "1 broccolo",
+      "2 carote",
+      "2 spicchi d'aglio",
+      "Olio evo q.b.",
+      "Prezzemolo q.b.",
+      "Peperoncino q.b.",
+      "Sale q.b."
+    ],
+    "steps": [
+      "Prepara la crosta: mescola sale fino, sale grosso e acqua con gli albumi appena sbattuti (non montati), a mano o in planetaria, fino a una massa compatta e modellabile, simile alla neve.",
+      "Eviscera il branzino dalla pancia senza squamarlo. Riempi la cavità con fettine di limone, scalogno tritato, timo e maggiorana.",
+      "Stendi uno strato uniforme di sale sul fondo di una teglia, adagia il branzino e coprilo completamente con il resto del composto. Compatta bene con le mani per sigillarlo.",
+      "Cuoci in forno statico a 180 °C per circa 1 ora.",
+      "Nel frattempo rosola le verdure con aglio, olio e peperoncino, poi passale in forno a 190 °C per 20 minuti. Completa con prezzemolo e sale.",
+      "Rompi la crosta, togli la pelle e servi il pesce con il contorno."
+    ],
+    "tags": [
+      "pesce",
+      "branzino",
+      "al sale",
+      "Vigilia",
+      "Natale"
+    ],
+    "photoId": "",
+    "source": "È sempre mezzogiorno (Rai 1), chef Michele Farru, 23 dicembre 2026 — https://www.ricetteintv.com/scrigno-di-pesce-al-sale-di-michele-farru-e-sempre-mezzogiorno/",
+    "notes": "Non squamare il pesce: le squame impediscono al sale di penetrare troppo nella polpa. Dosi della crosta: 1 kg di sale fino + 1 kg di sale grosso per ogni kg di pesce. Cottura indicativa: 40-45 minuti a 180 °C per ogni kg di pesce.",
+    "author": "",
+    "favorite": false,
+    "createdAt": "2026-12-24T12:00:00.000Z",
+    "updatedAt": "2026-12-24T12:00:00.000Z"
   }
 ]
