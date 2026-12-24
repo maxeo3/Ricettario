@@ -713,5 +713,56 @@
     "favorite": false,
     "createdAt": "2026-12-19T10:00:00.000Z",
     "updatedAt": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "id": "stirati-pane-tre-farine",
+    "title": "Stirati olive e pomodori secchi + pane (impasto unico, tre farine)",
+    "category": "Pane",
+    "servings": 4,
+    "yieldUnit": "parti da ~920 g",
+    "prepTime": 60,
+    "cookTime": 55,
+    "difficulty": "Media",
+    "ingredients": [
+      "Impasto:",
+      "811 g farina Caputo Nuvola",
+      "189 g farina Miracolo tipo 1",
+      "1000 g preparato Spadoni Pane Nero (senza le bustine di lievito)",
+      "1500 g acqua a 30-32 °C (100 g da tenere da parte)",
+      "40 g lievito di birra fresco",
+      "32 g sale",
+      "80 g olio extravergine d'oliva",
+      "Per farcire 2 parti di stirati:",
+      "400 g olive verdi a rondelle",
+      "400 g pomodori secchi sott'olio, sgocciolati e a pezzetti",
+      "Olio evo q.b. per spennellare",
+      "Semola rimacinata q.b. per il piano"
+    ],
+    "steps": [
+      "Sciogli il lievito in parte dell'acqua tiepida (30-32 °C, mai oltre 35 °C: con 18 °C in casa serve per portare l'impasto a circa 25 °C).",
+      "Aggiungi le tre farine e il resto dell'acqua e impasta. Unisci il sale e, per ultimo, l'olio. Aggiungi i 100 g d'acqua tenuti da parte solo se l'impasto è rigido.",
+      "Dividi subito in 4 ciotole e fai 3 serie di pieghe ogni 20-30 minuti (2 stretch & fold e 1 coil fold). In una ciotola incorpora le olive e in un'altra i pomodori secchi durante le prime pieghe.",
+      "Lascia lievitare coperto fino al raddoppio (1-1,5 h nel forno spento con la luce accesa, 2-2,5 h a 18 °C).",
+      "Stirati: rovescia l'impasto su molta semola, allargalo con i polpastrelli, taglia strisce di 2-3 cm, allungale tirandole e mettile in teglia. Riposo 30-40 minuti.",
+      "Pane: con le altre 2 parti forma due pagnotte e mettile a lievitare su un telo infarinato in un punto fresco (in frigo se l'attesa supera un'ora).",
+      "Cuoci prima gli stirati: un filo d'olio e forno statico a 230 °C, una teglia alla volta, 12-15 minuti. Controlla dopo 8-10 minuti e, se scuriscono troppo, scendi a 220 °C.",
+      "Poi il pane: incidi le pagnotte, forno a 250 °C con un bicchiere d'acqua bollente in una teglia sul fondo per 20 minuti; togli la teglia e prosegui a 200 °C per 25-35 minuti (suono vuoto sul fondo, 96-98 °C al cuore).",
+      "Lascia raffreddare il pane almeno un'ora su una griglia prima di tagliarlo."
+    ],
+    "tags": [
+      "stirati",
+      "grissini",
+      "olive",
+      "pomodori secchi",
+      "pane nero",
+      "farine miste"
+    ],
+    "photoId": "",
+    "source": "Adattata da due video Instagram di @pizzalchemist (stirati e pane casereccio con nonna Clara)",
+    "notes": "Idratazione 75%, lievito 2%, sale 2,4%, olio 4% su 2 kg di farina. Il Pane Nero Spadoni contiene già sale (circa 16 g/kg, da qui i 32 g aggiunti invece di 48), malto, zucchero e destrosio: niente malto diastasico, e in cottura colora in fretta. Le bustine di lievito secco del preparato sono separate e qui non si usano. Ricetta originale dei filoncini: 500 g farina, 375 g acqua, 10 g lievito, 12 g sale, 20 g olio, 5 g malto.",
+    "author": "Matteo",
+    "favorite": false,
+    "createdAt": "2026-12-03T12:00:00.000Z",
+    "updatedAt": "2026-12-24T11:00:00.000Z"
   }
 ]
